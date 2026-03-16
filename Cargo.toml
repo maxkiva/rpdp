@@ -23,3 +23,4 @@ polars-io = { version = "=0.52.0"  , features = ["azure"]}
 
 deltalake = { version = "0.31.0", features = ["azure"] }
 tokio = { version = "1.49.0", features = ["rt-multi-thread", "macros"] }
+dotenvy = "0.15"

@@ -1,7 +1,7 @@
 use crate::config::AzureDeltaConfig;
 use chrono::NaiveDate;
 use deltalake::open_table_with_storage_options;
-use polars::prelude::{col, lit, LazyFrame, PlPath, PolarsError, PolarsResult, ScanArgsParquet};
+use polars::prelude::{LazyFrame, PlPath, PolarsError, PolarsResult, ScanArgsParquet};
 use polars_arrow::buffer::Buffer;
 use polars_io::cloud::options::AzureConfigKey;
 use polars_io::cloud::CloudOptions;
@@ -53,9 +53,13 @@ impl AzureDeltaSource {
 
         let reporting_date_value = reporting_date.format("%Y-%m-%d").to_string();
 
+        /* 
         let lf = LazyFrame::scan_parquet_files(paths, scan_args)?.filter(
             col(self.config.reporting_date_column.as_str()).eq(lit(reporting_date_value)),
         );
+        */
+        
+         let lf = LazyFrame::scan_parquet_files(paths, scan_args)?;
 
         Ok(lf)
     }
