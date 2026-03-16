@@ -1,0 +1,25 @@
+[package]
+name = "rpdp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+url = "2.5.8"
+
+polars = { version = "=0.52.0" , features = ["lazy", "parquet", "dtype-full"]}
+
+polars-lazy = { version="=0.52.0"}
+polars-core  = { version = "=0.52.0" }
+polars-utils = { version = "=0.52.0" }
+polars-arrow = { version = "=0.52.0" }
+polars-expr = { version = "=0.52.0", features = ["timezones"]  }
+polars-io = { version = "=0.52.0"  , features = ["azure"]}
+
+deltalake = { version = "0.31.0", features = ["azure"] }
+tokio = { version = "1.49.0", features = ["rt-multi-thread", "macros"] }
